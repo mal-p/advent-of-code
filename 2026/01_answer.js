@@ -1,29 +1,4 @@
-const { basename, join } = require('node:path');
-const { createReadStream } = require('node:fs');
-const { createInterface } = require('node:readline');
-
-async function readInputs(fn) {
-    const fileStream = createReadStream(fn);
-
-    const rl = createInterface({ input: fileStream, crlfDelay: Infinity });
-
-    const out = [];
-    for await (const line of rl) {
-        out.push(line);
-    }
-    return out;
-}
-
-const day = basename(process.argv[1]).split('_')[0];
-const inputSourceFlag = process.argv[2] || 'real';
-
-const inputsFN = inputSourceFlag === 'real'
-    ? `${day}_input.txt`
-    : `${day}_input_test.txt`;
-
-const inputsAPAFN = join(__dirname, 'inputs', inputsFN);
-
-readInputs(inputsAPAFN).then((data) => main(data));
+const { loadInput } = require('./lib/input');
 
 const main = (data) => {
     const containerIds = data.map((id) => parseInt(id, 10));
@@ -48,3 +23,5 @@ const main = (data) => {
     console.log(`Top 3 common IDs product   = ${commonIdProduct}`);
     console.log(`Top 3 uncommon IDs product = ${uncommonIdProduct}`);
 };
+
+main(loadInput());
